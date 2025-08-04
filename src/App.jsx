@@ -3,10 +3,11 @@ import Home from "./pages/Home";
 import { Route, Routes } from "react-router-dom";
 import NavBar from "./components/NavBar";
 import "./css/App.css"
+import { MovieProvider } from "./contexts/MovieContext";
 
 function App() {
   return (
-    <div>
+    <MovieProvider>
       <NavBar/>
       <main className="main-content">
         <Routes>
@@ -14,7 +15,7 @@ function App() {
           <Route path="/favourites" element={<Favourites />} />
         </Routes>
       </main>
-    </div>
+    </MovieProvider>
   );
 }
 
